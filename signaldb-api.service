@@ -1,0 +1,17 @@
+[Unit]
+Description=SIGNALdb Waveform API
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+User=canops
+WorkingDirectory=/home/canops/signaldb
+ExecStart=/home/canops/signaldb/venv/bin/uvicorn api:app --host 0.0.0.0 --port 8010 --workers 2
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
